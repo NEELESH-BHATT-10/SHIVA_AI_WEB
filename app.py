@@ -76,7 +76,15 @@ def home():
 
     except FileNotFoundError:
         return "index.html was not found.", 404
-
+ @app.route("/sitemap.xml")
+def sitemap():
+    xml = """<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc>https://shiva-ai-neelesh.onrender.com/</loc>
+    </url>
+</urlset>"""
+    return Response(xml, mimetype="application/xml")
 
 # =============================
 # HEALTH CHECK
