@@ -907,6 +907,16 @@ weatherButton.addEventListener("click", () => {
     );
 });
 </script>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#111827">
 
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/service-worker.js")
+      .catch(error => console.error("Service Worker Error:", error));
+  });
+}
+</script>
 </body>
 </html>
