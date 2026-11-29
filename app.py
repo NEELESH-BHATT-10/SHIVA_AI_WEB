@@ -91,6 +91,21 @@ def pwa_service_worker():
             headers={"Service-Worker-Allowed": "/"}
         )
 
+@app.route("/icon-192.png")
+def icon_192():
+    return Response(
+        open(os.path.join(app.root_path, "icon-192.png"), "rb").read(),
+        mimetype="image/png"
+    )
+
+
+@app.route("/icon-512.png")
+def icon_512():
+    return Response(
+        open(os.path.join(app.root_path, "icon-512.png"), "rb").read(),
+        mimetype="image/png"
+    )
+
 
 @app.route("/sitemap.xml")
 def sitemap():
