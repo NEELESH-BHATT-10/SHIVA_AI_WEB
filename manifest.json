@@ -1,11 +1,24 @@
 {
+  "id": "/",
   "name": "Shiva AI",
   "short_name": "Shiva AI",
-  "description": "Your AI assistant",
+  "description": "Your Personal AI Assistant",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#111827",
-  "theme_color": "#111827"
+  "background_color": "#ff7900",
+  "theme_color": "#ff7900",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }
