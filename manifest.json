@@ -1,0 +1,11 @@
+{
+  "name": "Shiva AI",
+  "short_name": "Shiva AI",
+  "description": "Your AI assistant",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#111827",
+  "theme_color": "#111827"
+}
