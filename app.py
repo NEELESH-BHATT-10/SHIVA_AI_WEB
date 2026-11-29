@@ -76,6 +76,22 @@ def home():
 
     except FileNotFoundError:
         return "index.html was not found.", 404
+@app.route("/manifest.json")
+def pwa_manifest():
+    with open(os.path.join(app.root_path, "manifest.json"), encoding="utf-8") as file:
+        return Response(file.read(), mimetype="application/manifest+json")
+
+
+@app.route("/service-worker.js")
+def pwa_service_worker():
+    with open(os.path.join(app.root_path, "service-worker.js"), encoding="utf-8") as file:
+        return Response(
+            file.read(),
+            mimetype="application/javascript",
+            headers={"Service-Worker-Allowed": "/"}
+        )
+
+
 @app.route("/sitemap.xml")
 def sitemap():
     xml = """<?xml version="1.0" encoding="UTF-8"?>
