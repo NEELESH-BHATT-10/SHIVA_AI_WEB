@@ -800,9 +800,8 @@ const response = await fetch("/api/chat", {
         memory: personalMemoryEnabled
             ? getPersonalMemories().slice(-20).map(m => m.text)
             : []
-    })
-});
-        const contentType = response.headers.get("content-type") || "";
+    })});
+const contentType = response.headers.get("content-type") || "";
         if (!contentType.includes("application/json")) {
             throw new Error("The server did not return JSON. Check your Flask /api/chat route.");
         }
