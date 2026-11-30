@@ -171,9 +171,42 @@ def chat():
             "Content-Type": "application/json"
         }
 
-        payload = {
-            "model": MODEL,
-            "messages": [
+        history = data.get("history", [])
+
+messages = [
+    {
+        "role": "system",
+        "content": (
+            "You are SHIVA AI, created by Neelesh Bhatt. "
+            "You are a helpful, intelligent and friendly AI assistant. "
+            "Understand follow-up questions using recent conversation history. "
+            "Remember the context of previous messages in the current conversation. "
+            "Understand references such as he, she, it, they and that."
+        )
+    }
+]
+
+if isinstance(history, list):
+    for item in history[-12:]:
+        if (
+            isinstance(item, dict)
+            and item.get("role") in ("user", "assistant")
+            and isinstance(item.get("content"), str)
+        ):
+            messages.append({
+                "role": item["role"],
+                "content": item["content"][:4000]
+            })
+
+messages.append({
+    "role": "user",
+    "content": message
+})
+
+payload = {
+    "model": MODEL,
+    "messages": messages
+}
                 {
                     "role": "system",
                     "content": (
