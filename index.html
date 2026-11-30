@@ -790,9 +790,6 @@ async function sendMessage() {
       const response = await fetch("/api/chat", {
     method: "POST",
     headers: {"Content-Type": "application/json"},
-const response = await fetch("/api/chat", {
-    method: "POST",
-    headers: {"Content-Type": "application/json"},
     body: JSON.stringify({
         message: message,
         history: conversationHistory.slice(-12),
@@ -800,6 +797,8 @@ const response = await fetch("/api/chat", {
         memory: personalMemoryEnabled
             ? getPersonalMemories().slice(-20).map(m => m.text)
             : []
+    })
+});
     })});
 const contentType = response.headers.get("content-type") || "";
         if (!contentType.includes("application/json")) {
