@@ -215,14 +215,15 @@ def chat():
             "content": message
         })
 
-        selected_model = data.get("model", MODEL)
+            selected_model = data.get("model", MODEL)
 
-if selected_model not in AVAILABLE_MODELS.values():
-    selected_model = MODEL
+        if selected_model not in AVAILABLE_MODELS.values():
+            selected_model = MODEL
 
-payload = {
-    "model": selected_model,
-    "messages": messages
+        payload = {
+            "model": selected_model,
+            "messages": messages
+        }
 }
 
         response = requests.post(
