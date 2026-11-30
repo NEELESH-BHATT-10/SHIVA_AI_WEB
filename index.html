@@ -785,22 +785,21 @@ async function sendMessage() {
     sendBtn.disabled = true;
     sendBtn.textContent = "THINKING...";
     networkStatus.textContent = "CONNECTING";
-
     try {
-    const response = await fetch("/api/chat", {
-    method: "POST",
-    headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({
-        message: message,
-        history: conversationHistory.slice(-12),
-        model: document.getElementById("modelSelect").value,
-        memory: personalMemoryEnabled
-            ? getPersonalMemories().slice(-20).map(m => m.text)
-            : []
-    })
-});
-    })});
-const contentType = response.headers.get("content-type") || "";
+        const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                message: message,
+                history: conversationHistory.slice(-12),
+                model: document.getElementById("modelSelect").value,
+                memory: personalMemoryEnabled
+                    ? getPersonalMemories().slice(-20).map(m => m.text)
+                    : []
+            })
+        });
+
+        const contentType = response.headers.get("content-type") || "";
         if (!contentType.includes("application/json")) {
             throw new Error("The server did not return JSON. Check your Flask /api/chat route.");
         }
