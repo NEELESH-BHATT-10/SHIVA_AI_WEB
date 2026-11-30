@@ -4,7 +4,7 @@ import re
 import html
 import requests
 
-from flask import Flask, render_template, request, send_from_directory
+from flask import Flask, render_template, request, send_from_directory, jsonify, Response
 
 app = Flask(__name__)
 @app.route('/.well-known/assetlinks.json')
