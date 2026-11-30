@@ -347,51 +347,44 @@ footer {
     animation: lightningSweep 3s ease-in-out infinite;
     z-index: 3;
 }
-
-.swastik-wrap::after {
-    .swastik-wrap::after {
-    content: "";
+.swastik-wrap .spark {
     position: absolute;
-    inset: 12px;
-    border: 2px solid rgba(255, 190, 70, 0.35);
+    width: 5px;
+    height: 5px;
+    background: #fff6bd;
     border-radius: 50%;
     box-shadow:
-        0 0 18px rgba(255, 170, 0, 0.35),
-        inset 0 0 20px rgba(255, 170, 0, 0.15);
-    animation: electricRing 2s ease-in-out infinite;
+        0 0 8px #fff,
+        0 0 18px #ffb300,
+        0 0 28px #ff7800;
+    animation: sparkFlash 1.8s ease-in-out infinite;
 }
 
-@keyframes electricRing {
+.swastik-wrap .spark:nth-child(1) {
+    top: 25%;
+    left: 20%;
+}
+
+.swastik-wrap .spark:nth-child(2) {
+    top: 65%;
+    right: 18%;
+    animation-delay: .5s;
+}
+
+.swastik-wrap .spark:nth-child(3) {
+    bottom: 20%;
+    left: 35%;
+    animation-delay: 1s;
+}
+
+@keyframes sparkFlash {
     0%, 100% {
-        opacity: 0.45;
-        transform: scale(0.98);
+        opacity: 0;
+        transform: scale(.3);
     }
     50% {
         opacity: 1;
-        transform: scale(1.03);
-    }
-}
-
-@keyframes auraPulse {
-    0%, 100% {
-        box-shadow: 0 0 25px rgba(255,153,0,.3);
-    }
-    50% {
-        box-shadow: 0 0 55px rgba(255,153,0,.65);
-    }
-}
-
-@keyframes lightningSweep {
-    0%, 60%, 100% {
-        left: -150%;
-        opacity: 0;
-    }
-    70% {
-        opacity: 1;
-    }
-    88% {
-        left: 150%;
-        opacity: 0;
+        transform: scale(1.8);
     }
 }
 </style>
@@ -422,12 +415,16 @@ footer {
     <div class="panel">
         <h2>◈ SYSTEM OVERVIEW</h2>
         <div class="top-grid">
-            <div class="swastik-wrap">
+         <div class="swastik-wrap">
     <span class="swastik-symbol"
           role="img"
           aria-label="Traditional Hindu Swastik">
         卐
     </span>
+
+    <span class="spark"></span>
+    <span class="spark"></span>
+    <span class="spark"></span>
 </div>
             </div>
             <div class="clock">
