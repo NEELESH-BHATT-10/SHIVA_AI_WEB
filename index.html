@@ -364,6 +364,28 @@ footer {
         <div class="message bot">SHIVA AI ONLINE. Welcome! How can I help you?</div>
     </div>
 
+     <!-- SHIVA AI MODEL SELECTOR -->
+<div class="model-selector">
+    <label for="modelSelect">⚡ Select AI Model:</label>
+
+    <select id="modelSelect">
+        <option value="nvidia/nemotron-3-ultra-550b-a55b:free" selected>
+            NVIDIA Nemotron 3 Ultra (Default)
+        </option>
+
+        <option value="nvidia/nemotron-3.5-super-vl:free">
+            NVIDIA Nemotron 3.5 Super VL
+        </option>
+
+        <option value="nvidia/nemotron-3.5-lightning:free">
+            NVIDIA Nemotron 3.5 Lightning
+        </option>
+
+        <option value="openrouter/free">
+            OpenRouter Auto Free
+        </option>
+    </select>
+</div>
     <div class="chat-controls">
         <input id="messageInput" maxlength="4000"
                placeholder="Enter your message..." autocomplete="off"
@@ -621,15 +643,15 @@ async function sendMessage() {
     networkStatus.textContent = "CONNECTING";
 
     try {
-        const response = await fetch("/api/chat", {
-            method:"POST",
-            headers:{"Content-Type":"application/json"},
-       body: JSON.stringify({
-    message: message,
-    history: conversationHistory.slice(-12)
-})
-        });
-
+      const response = await fetch("/api/chat", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+        message: message,
+        history: conversationHistory.slice(-12),
+        model: document.getElementById("modelSelect").value
+    })
+});
         const contentType = response.headers.get("content-type") || "";
         if (!contentType.includes("application/json")) {
             throw new Error("The server did not return JSON. Check your Flask /api/chat route.");
