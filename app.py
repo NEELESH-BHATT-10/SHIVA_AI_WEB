@@ -4,9 +4,16 @@ import re
 import html
 import requests
 
-from flask import Flask, request, jsonify, Response
+from flask import Flask, render_template, request, send_from_directory
 
 app = Flask(__name__)
+@app.route('/.well-known/assetlinks.json')
+def assetlinks():
+    return send_from_directory(
+        app.root_path + '/.well-known',
+        'assetlinks.json',
+        mimetype='application/json'
+    )
 
 # =============================
 # SHIVA AI CONFIGURATION
