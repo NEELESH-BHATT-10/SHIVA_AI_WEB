@@ -20,6 +20,7 @@ def assetlinks():
 # =============================
 
 # OpenRouter ConfigurationOPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
+OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 
 # DEFAULT MODEL: NVIDIA NEMOTRON 3 ULTRA (FREE)
