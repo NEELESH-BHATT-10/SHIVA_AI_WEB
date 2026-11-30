@@ -585,6 +585,7 @@ const networkStatus = document.getElementById("networkStatus");
 
 let speechEnabled = true;
 let requestPending = false;
+let conversationHistory = [];
 
 function addMessage(text, type) {
     const div = document.createElement("div");
@@ -623,7 +624,10 @@ async function sendMessage() {
         const response = await fetch("/api/chat", {
             method:"POST",
             headers:{"Content-Type":"application/json"},
-            body:JSON.stringify({message})
+       body: JSON.stringify({
+    message: message,
+    history: conversationHistory.slice(-12)
+})
         });
 
         const contentType = response.headers.get("content-type") || "";
@@ -638,6 +642,12 @@ async function sendMessage() {
         }
 
         const reply = String(data.reply || data.response || "No response received.");
+     conversationHistory.push(
+    { role: "user", content: message },
+    { role: "assistant", content: reply }
+);
+
+conversationHistory = conversationHistory.slice(-12);
 
         addMessage("SHIVA AI: " + reply, "bot");
         networkStatus.textContent = "CONNECTED";
