@@ -608,7 +608,30 @@ const networkStatus = document.getElementById("networkStatus");
 let speechEnabled = true;
 let requestPending = false;
 let conversationHistory = [];
+// SHIVA AI PERSONAL MEMORY SYSTEM
+let personalMemoryEnabled =
+    localStorage.getItem("shivaMemoryEnabled") === "true";
 
+let personalMemories = JSON.parse(
+    localStorage.getItem("shivaPersonalMemories") || "[]"
+);
+
+// Remove memories older than 25 days
+function cleanExpiredMemories() {
+    const now = Date.now();
+    const expiryTime = 25 * 24 * 60 * 60 * 1000;
+
+    personalMemories = personalMemories.filter(memory =>
+        now - memory.createdAt < expiryTime
+    );
+
+    localStorage.setItem(
+        "shivaPersonalMemories",
+        JSON.stringify(personalMemories)
+    );
+}
+
+cleanExpiredMemories();
 function addMessage(text, type) {
     const div = document.createElement("div");
     div.className = "message " + type;
