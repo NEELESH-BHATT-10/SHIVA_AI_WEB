@@ -209,13 +209,12 @@ def chat():
                         "role": item["role"],
                         "content": item["content"][:4000]
                     })
-
         messages.append({
             "role": "user",
             "content": message
         })
 
-            selected_model = data.get("model", MODEL)
+        selected_model = data.get("model", MODEL)
 
         if selected_model not in AVAILABLE_MODELS.values():
             selected_model = MODEL
@@ -224,7 +223,6 @@ def chat():
             "model": selected_model,
             "messages": messages
         }
-}
 
         response = requests.post(
             OPENROUTER_URL,
