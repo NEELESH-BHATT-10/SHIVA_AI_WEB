@@ -386,6 +386,29 @@ footer {
         </option>
     </select>
 </div>
+     <!-- SHIVA AI PERSONAL MEMORY SETTINGS -->
+<div class="memory-settings">
+    <label>
+        <input
+            type="checkbox"
+            id="memoryToggle"
+            onchange="togglePersonalMemory(this.checked)"
+        >
+        🧠 Personal Memory
+    </label>
+    <span id="memoryStatus">OFF</span>
+ <button type="button" onclick="showMemoryPrompt()">
+    💾 Save Memory
+</button>
+
+<button type="button" onclick="showSavedMemories()">
+    📖 View Memories
+</button>
+
+<button type="button" onclick="deletePersonalMemories()">
+    🗑️ Delete Memories
+</button>
+</div>
     <div class="chat-controls">
         <input id="messageInput" maxlength="4000"
                placeholder="Enter your message..." autocomplete="off"
@@ -632,6 +655,104 @@ function cleanExpiredMemories() {
 }
 
 cleanExpiredMemories();
+ // Restore memory toggle state
+document.addEventListener("DOMContentLoaded", function () {
+    const toggle = document.getElementById("memoryToggle");
+    const status = document.getElementById("memoryStatus");
+
+    if (toggle) {
+        toggle.checked = personalMemoryEnabled;
+    }
+
+    if (status) {
+        status.textContent = personalMemoryEnabled ? "ON" : "OFF";
+    }
+
+    if (toggle) {
+        toggle.addEventListener("change", function () {
+            status.textContent = this.checked ? "ON" : "OFF";
+        });
+    }
+});
+ // Enable or disable personal memory
+function togglePersonalMemory(enabled) {
+    personalMemoryEnabled = enabled;
+
+    localStorage.setItem(
+        "shivaMemoryEnabled",
+        String(enabled)
+    );
+}
+
+// Save a memory only when explicitly requested
+function savePersonalMemory(text) {
+    if (!personalMemoryEnabled || !text.trim()) {
+        return false;
+    }
+
+    personalMemories.push({
+        text: text.trim(),
+        createdAt: Date.now()
+    });
+
+    localStorage.setItem(
+        "shivaPersonalMemories",
+        JSON.stringify(personalMemories)
+    );
+
+    return true;
+}
+
+// View saved memories
+function getPersonalMemories() {
+    cleanExpiredMemories();
+    return personalMemories;
+}
+
+// Delete all saved memories
+function deletePersonalMemories() {
+    personalMemories = [];
+    localStorage.removeItem("shivaPersonalMemories");
+}
+
+// Ask user what to remember
+function showMemoryPrompt() {
+    if (!personalMemoryEnabled) {
+        alert("Please turn ON Personal Memory first.");
+        return;
+    }
+
+    const text = prompt("What should Shiva AI remember?");
+
+    if (text && text.trim()) {
+        savePersonalMemory(text);
+        alert("Memory saved successfully!");
+    }
+}
+
+// Display saved memories
+function showSavedMemories() {
+    const memories = getPersonalMemories();
+
+    if (memories.length === 0) {
+        alert("No saved memories found.");
+        return;
+    }
+
+    alert(
+        memories.map((m, i) =>
+            (i + 1) + ". " + m.text
+        ).join("\n\n")
+    );
+}
+
+// Confirm before deleting memories
+function confirmDeleteMemories() {
+    if (confirm("Delete all your saved memories?")) {
+        deletePersonalMemories();
+        alert("All memories deleted.");
+    }
+}
 function addMessage(text, type) {
     const div = document.createElement("div");
     div.className = "message " + type;
@@ -669,12 +790,14 @@ async function sendMessage() {
       const response = await fetch("/api/chat", {
     method: "POST",
     headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({
-        message: message,
-        history: conversationHistory.slice(-12),
-        model: document.getElementById("modelSelect").value
-    })
-});
+body: JSON.stringify({
+    message: message,
+    history: conversationHistory.slice(-12),
+    model: document.getElementById("modelSelect").value,
+    memory: personalMemoryEnabled
+        ? getPersonalMemories().slice(-20).map(m => m.text)
+        : []
+})
         const contentType = response.headers.get("content-type") || "";
         if (!contentType.includes("application/json")) {
             throw new Error("The server did not return JSON. Check your Flask /api/chat route.");
