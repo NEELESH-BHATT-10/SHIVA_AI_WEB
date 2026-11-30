@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.shivaai.app",
+      "sha256_cert_fingerprints": [
+        "B1:EC:9D:82:A5:65:D2:3C:C7:E4:00:58:FE:CB:E6:F6:3D:57:61:5A:6F:8D:41:14:CF:3D:79:43:1D:48:CA:86"
+      ]
+    }
+  }
+]
