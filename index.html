@@ -284,6 +284,73 @@ footer {
         animation-iteration-count:1 !important;
     }
 }
+ /* SHIVA AI - SANATAN SWASTIK ANIMATION */
+.swastik-wrap {
+    width: 230px;
+    height: 230px;
+    margin: 20px auto;
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+    border-radius: 50%;
+    background: radial-gradient(circle, #49300d 0%, #100b05 65%, transparent 75%);
+}
+
+.swastik-symbol {
+    font-family: Georgia, serif;
+    font-size: 145px;
+    color: #ffd36a;
+    text-shadow:
+        0 0 12px #ffb52e,
+        0 0 28px #ff8c00,
+        0 0 50px #ff6a00;
+    animation: sacredGlow 3s ease-in-out infinite;
+    z-index: 1;
+}
+
+.swastik-wrap::after {
+    content: "";
+    position: absolute;
+    width: 220%;
+    height: 12px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #fff5bd,
+        #ffb52e,
+        transparent
+    );
+    transform: rotate(-35deg);
+    animation: lightningSweep 4s ease-in-out infinite;
+    opacity: 0;
+    z-index: 2;
+}
+
+@keyframes sacredGlow {
+    0%, 100% {
+        filter: brightness(0.85);
+        transform: scale(0.97);
+    }
+    50% {
+        filter: brightness(1.3);
+        transform: scale(1.04);
+    }
+}
+
+@keyframes lightningSweep {
+    0%, 65%, 100% {
+        opacity: 0;
+        left: -150%;
+    }
+    72% {
+        opacity: 1;
+    }
+    85% {
+        opacity: 0;
+        left: 150%;
+    }
+}
 </style>
 
 </head>
@@ -312,10 +379,13 @@ footer {
     <div class="panel">
         <h2>◈ SYSTEM OVERVIEW</h2>
         <div class="top-grid">
-            <div class="radar-wrap">
-                <div class="radar" role="img" aria-label="Decorative radar animation">
-                    <div class="radar-dot"></div>
-                </div>
+            <div class="swastik-wrap">
+    <span class="swastik-symbol"
+          role="img"
+          aria-label="Traditional Hindu Swastik">
+        卐
+    </span>
+</div>
             </div>
             <div class="clock">
                 <div class="small-label">INDIA STANDARD TIME</div>
