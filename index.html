@@ -349,22 +349,26 @@ footer {
 }
 
 .swastik-wrap::after {
+    .swastik-wrap::after {
     content: "";
     position: absolute;
     inset: 12px;
     border: 2px solid rgba(255, 190, 70, 0.35);
     border-radius: 50%;
-    box-shadow: 0 0 18px rgba(255, 170, 0, 0.35);
+    box-shadow:
+        0 0 18px rgba(255, 170, 0, 0.35),
+        inset 0 0 20px rgba(255, 170, 0, 0.15);
+    animation: electricRing 2s ease-in-out infinite;
 }
 
-@keyframes sacredGlow {
+@keyframes electricRing {
     0%, 100% {
-        transform: scale(0.97);
-        filter: brightness(0.9);
+        opacity: 0.45;
+        transform: scale(0.98);
     }
     50% {
-        transform: scale(1.06);
-        filter: brightness(1.4);
+        opacity: 1;
+        transform: scale(1.03);
     }
 }
 
