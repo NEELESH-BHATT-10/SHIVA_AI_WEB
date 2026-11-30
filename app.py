@@ -19,10 +19,22 @@ def assetlinks():
 # SHIVA AI CONFIGURATION
 # =============================
 
-OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
+# OpenRouter ConfigurationOPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
-MODEL = "openrouter/free"
 
+# DEFAULT MODEL: NVIDIA NEMOTRON 3 ULTRA (FREE)
+MODEL = "nvidia/nemotron-3-ultra-550b-a55b:free"
+
+# AVAILABLE FREE MODELS
+AVAILABLE_MODELS = {
+    "NVIDIA Nemotron 3 Ultra": "nvidia/nemotron-3-ultra-550b-a55b:free",
+
+    "NVIDIA Nemotron 3.5 Super VL": "nvidia/nemotron-3.5-super-vl:free",
+
+    "NVIDIA Nemotron 3.5 Lightning": "nvidia/nemotron-3.5-lightning:free",
+
+    "OpenRouter Auto Free": "openrouter/free"
+}
 
 # =============================
 # FUNNY COMEBACKS
@@ -203,10 +215,15 @@ def chat():
             "content": message
         })
 
-        payload = {
-            "model": MODEL,
-            "messages": messages
-        }
+        selected_model = data.get("model", MODEL)
+
+if selected_model not in AVAILABLE_MODELS.values():
+    selected_model = MODEL
+
+payload = {
+    "model": selected_model,
+    "messages": messages
+}
 
         response = requests.post(
             OPENROUTER_URL,
