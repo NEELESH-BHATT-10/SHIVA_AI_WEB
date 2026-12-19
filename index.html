@@ -87,6 +87,35 @@ nav {
     border-right: 2px solid #FFC857;
     z-index: 1000;
 }
+ #sidebarToggle {
+    position: fixed;
+    top: 18px;
+    left: 255px;
+    z-index: 1100;
+    background: #FFC857;
+    color: #321707;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+nav {
+    transition: transform 0.3s ease;
+}
+
+body.sidebar-collapsed nav {
+    transform: translateX(-100%);
+}
+
+body.sidebar-collapsed main {
+    margin-left: 0;
+}
+
+body.sidebar-collapsed #sidebarToggle {
+    left: 15px;
+}
 
 nav::before {
     content: "◈ SHIVA AI";
@@ -478,9 +507,8 @@ footer {
     <p>ADVANCED PERSONAL AI SYSTEM</p>
     <p class="creator-line">BY NEELESH BHATT</p>
 </header>
-
+<button id="sidebarToggle" type="button" aria-label="Toggle sidebar">☰</button>
 <nav aria-label="Main navigation">
-    <button type="button" class="new-chat-btn" onclick="showPage('chat')">＋ NEW CHAT</button>
 
     <button type="button" onclick="showPage('home')">HOME</button>
     <button type="button" onclick="showPage('chat')">AI CHAT</button>
@@ -1277,16 +1305,24 @@ weatherButton.addEventListener("click", () => {
     );
 });
 </script>
+
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#111827">
 
 <script>
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/service-worker.js")
-      .catch(error => console.error("Service Worker Error:", error));
-  });
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/service-worker.js")
+            .catch(error => console.error("Service Worker Error:", error));
+    });
 }
 </script>
+
+<script>
+document.getElementById("sidebarToggle").addEventListener("click", function() {
+    document.body.classList.toggle("sidebar-collapsed");
+});
+</script>
+
 </body>
 </html>
