@@ -72,32 +72,55 @@ header h1 {
 header p { margin:8px 0 0; }
 .creator-line { color:var(--red); }
 nav {
-    display:flex;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:8px;
-    padding:14px;
-    background:#010a05;
-    border-bottom:1px solid var(--border);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 245px;
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+
+    padding: 100px 16px 20px;
+
+    background: linear-gradient(
+        180deg,
+        #321707,
+        #8b3b0b,
+        #321707
+    );
+
+    border-right: 2px solid #FFC857;
+    z-index: 1000;
 }
-button {
-    cursor:pointer;
-    font-family:inherit;
-    font-weight:bold;
+
+nav button {
+    width: 100%;
+    padding: 14px;
+    text-align: left;
+    border: 1px solid rgba(255,200,87,.3);
+    border-radius: 10px;
+    background: rgba(255,200,87,.08);
+    color: #FFF4DC;
+    cursor: pointer;
+    font-weight: bold;
 }
-nav button,.action {
-    color:var(--green);
-    background:#03140a;
-    border:1px solid var(--green);
-    padding:11px 15px;
-    border-radius:5px;
+
+nav button:hover {
+    background: #FFC857;
+    color: #321707;
 }
-nav button:hover,.action:hover {
-    background:var(--green);
-    color:#000;
+#000;
 }
 button:disabled { opacity:.55; cursor:not-allowed; }
-main { max-width:1150px; margin:auto; padding:18px; }
+main {
+    max-width: none;
+    margin-left: 245px;
+    padding: 24px;
+    box-sizing: border-box;
+}
 .page { display:block; }
 .hidden { display:none !important; }
 .panel {
@@ -280,12 +303,41 @@ footer {
     color:var(--muted);
     line-height:2;
 }
-@media(max-width:600px) {
-    main { padding:10px; }
-    .panel { padding:14px; }
-    nav button { flex:1 1 42%; }
-    .chat-controls { flex-direction:column; }
-    .chat-controls input,.chat-controls button { width:100%; }
+@media (max-width: 600px) {
+    nav {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 12px;
+        box-sizing: border-box;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    nav button {
+        flex: 1 1 42%;
+        text-align: center;
+        padding: 12px 6px;
+    }
+
+    main {
+        margin-left: 0;
+        padding: 10px;
+    }
+
+    .panel {
+        padding: 14px;
+    }
+
+    .chat-controls {
+        flex-direction: column;
+    }
+
+    .chat-controls input,
+    .chat-controls button {
+        width: 100%;
+    }
+}
 }
 @media(prefers-reduced-motion:reduce) {
     *,*::before,*::after {
@@ -448,7 +500,6 @@ footer {
         </div>
     </div>
 
-```
 <div class="panel">
     <h2>◈ SHIVA CORE STATUS</h2>
     <div class="system-grid">
