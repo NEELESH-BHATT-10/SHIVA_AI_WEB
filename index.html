@@ -77,23 +77,26 @@ nav {
     left: 0;
     width: 245px;
     height: 100vh;
-
     display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 12px;
-
-    padding: 100px 16px 20px;
-
-    background: linear-gradient(
-        180deg,
-        #321707,
-        #8b3b0b,
-        #321707
-    );
-
+    padding: 25px 16px 20px;
+    box-sizing: border-box;
+    background: linear-gradient(180deg, #321707, #8b3b0b, #321707);
     border-right: 2px solid #FFC857;
     z-index: 1000;
+}
+
+nav::before {
+    content: "◈ SHIVA AI";
+    display: block;
+    color: #FFC857;
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-align: center;
+    padding: 12px 0 25px;
 }
 
 nav button {
@@ -107,7 +110,20 @@ nav button {
     cursor: pointer;
     font-weight: bold;
 }
+nav button.new-chat-btn {
+    background: #FFC857;
+    color: #321707;
+    border: 2px solid #FFE49A;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+    box-shadow: 0 0 12px rgba(255, 200, 87, 0.3);
+}
 
+nav button.new-chat-btn:hover {
+    background: #FFF4DC;
+    box-shadow: 0 0 20px rgba(255, 200, 87, 0.7);
+}
 nav button:hover {
     background: #FFC857;
     color: #321707;
@@ -464,6 +480,8 @@ footer {
 </header>
 
 <nav aria-label="Main navigation">
+    <button type="button" class="new-chat-btn" onclick="showPage('chat')">＋ NEW CHAT</button>
+
     <button type="button" onclick="showPage('home')">HOME</button>
     <button type="button" onclick="showPage('chat')">AI CHAT</button>
     <button type="button" onclick="showPage('calculator')">CALCULATOR</button>
