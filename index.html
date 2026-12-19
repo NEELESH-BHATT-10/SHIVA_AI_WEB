@@ -77,14 +77,30 @@ nav {
     left: 0;
     width: 245px;
     height: 100vh;
+
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 12px;
+    gap: 14px;
+
     padding: 25px 16px 20px;
     box-sizing: border-box;
-    background: linear-gradient(180deg, #321707, #8b3b0b, #321707);
-    border-right: 2px solid #FFC857;
+
+    background:
+        linear-gradient(
+            180deg,
+            #FFB52E 0%,
+            #F28C28 35%,
+            #D96812 70%,
+            #8B3B0B 100%
+        );
+
+    border-right: 2px solid #FFD76A;
+
+    box-shadow:
+        5px 0 25px rgba(100, 40, 0, 0.3),
+        inset -1px 0 12px rgba(255, 215, 100, 0.2);
+
     z-index: 1000;
 }
  #sidebarToggle {
@@ -118,26 +134,45 @@ body.sidebar-collapsed #sidebarToggle {
 }
 
 nav::before {
-    content: "◈ SHIVA AI";
+    content: "🕉 SHIVA AI";
     display: block;
-    color: #FFC857;
-    font-size: 23px;
-    font-weight: bold;
-    letter-spacing: 2px;
+    color: #FFE49A;
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 2.5px;
     text-align: center;
-    padding: 12px 0 25px;
+    padding: 15px 0 30px;
+    text-shadow:
+        0 0 8px #FFD700,
+        0 0 18px #FFB300,
+        0 0 30px #FF8C00;
 }
 
 nav button {
     width: 100%;
-    padding: 14px;
+    padding: 15px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
     text-align: left;
-    border: 1px solid rgba(255,200,87,.3);
-    border-radius: 10px;
-    background: rgba(255,200,87,.08);
+    border: 1px solid rgba(255, 215, 120, 0.35);
+    border-radius: 12px;
+    background: rgba(255, 190, 65, 0.12);
     color: #FFF4DC;
     cursor: pointer;
-    font-weight: bold;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: all 0.25s ease;
+}
+
+nav button:hover {
+    background: linear-gradient(90deg, #FFD76A, #FFB52E);
+    color: #542400;
+    border-color: #FFF0A8;
+    transform: translateX(5px);
+    box-shadow: 0 0 18px rgba(255, 190, 50, 0.4);
+}
 }
 nav button.new-chat-btn {
     background: #FFC857;
@@ -510,13 +545,20 @@ footer {
 <button id="sidebarToggle" type="button" aria-label="Toggle sidebar">☰</button>
 <nav aria-label="Main navigation">
 
-    <button type="button" onclick="showPage('home')">HOME</button>
-    <button type="button" onclick="showPage('chat')">AI CHAT</button>
-    <button type="button" onclick="showPage('calculator')">CALCULATOR</button>
-    <button type="button" onclick="showPage('weather')">LIVE WEATHER</button>
-    <button type="button" onclick="showPage('bharat')">BHARAT EXPLORER</button>
-    <button type="button" onclick="showPage('profile')">CREATOR</button>
-    <button type="button" onclick="showPage('copyright')">COPYRIGHT</button>
+    <button type="button" onclick="showPage('home')">🏠 HOME</button>
+
+    <button type="button" onclick="showPage('chat')">💬 AI CHAT</button>
+
+    <button type="button" onclick="showPage('calculator')">🧮 CALCULATOR</button>
+
+    <button type="button" onclick="showPage('weather')">🌤 LIVE WEATHER</button>
+
+    <button type="button" onclick="showPage('bharat')">🇮🇳 BHARAT EXPLORER</button>
+
+    <button type="button" onclick="showPage('profile')">👤 CREATOR</button>
+
+    <button type="button" onclick="showPage('copyright')">© COPYRIGHT</button>
+
 </nav>
 
 <main>
